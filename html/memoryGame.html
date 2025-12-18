@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Memory Game</title>
+
+    <!-- Font Awesome icons -->
+    <script src="https://use.fontawesome.com/releases/v6.3.0/js/all.js" crossorigin="anonymous"></script>
+
+    <!-- Google fonts -->
+    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet" />
+
+    <!-- Bootstrap theme CSS -->
+    <link href="../css/styles.css" rel="stylesheet" />
+
+    <!-- Memory Game CSS (scoped) -->
+    <style>
+        #game-board {
+            display: grid;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .memory-card {
+            width: 100px;
+            height: 100px;
+            background-color: #0d6efd;
+            color: white;
+            font-size: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border-radius: 10px;
+            user-select: none;
+        }
+
+        .memory-card.flipped {
+            background-color: #f8f9fa;
+            color: #212529;
+            cursor: default;
+            border: 2px solid #0d6efd;
+        }
+
+        .game-stats {
+            font-size: 1.1rem;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body id="page-top">
+
+<!-- ORIGINAL RESUME THEME SIDEBAR (UNCHANGED) -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
+    <a class="navbar-brand" href="#" onclick="return false;">
+        <span class="d-block d-lg-none">Clarence Taylor</span>
+        <span class="d-none d-lg-block">
+            <img class="img-fluid img-profile rounded-circle mx-auto mb-2"
+                 src="../images/profileMe.jpg" alt="..." />
+        </span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarResponsive">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarResponsive">
+        <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="../index.html">About Me</a></li>
+            <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+            <li class="nav-item"><a class="nav-link" href="skiing.html">Backcountry Skiing</a></li>
+            <li class="nav-item"><a class="nav-link" href="memoryGame.html">Memory Game</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+<div class="container-fluid p-0">
+
+    <section class="resume-section" id="memory-game">
+        <div class="resume-section-content">
+
+            <h2 class="mb-4">Memory Matching Game</h2>
+
+            <p class="mb-3">
+                Choose a difficulty and match all the pairs as fast as you can.
+            </p>
+
+            <div class="mb-3">
+                <label for="difficulty" class="fw-bold me-2">Difficulty:</label>
+                <select id="difficulty" class="form-select d-inline-block w-auto">
+                    <option value="4">Easy (4×4)</option>
+                    <option value="6">Hard (6×6)</option>
+                </select>
+            </div>
+
+            <div class="game-stats">
+                ⏱ Time: <span id="timer">0</span>s |
+                🧠 Moves: <span id="moves">0</span>
+            </div>
+
+            <div id="game-board"></div>
+
+            <button id="restart-btn" class="btn btn-primary mt-4">
+                Restart Game
+            </button>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- MEMORY GAME JAVASCRIPT -->
+<script>
+    const allSymbols = [
+        '🍎','🍌','🍇','🍒','🍉','🥝','🍍','🍓',
+        '🥑','🍑','🍋','🍊','🍐','🥕',
+        '🌽','🍄','🥥','🍈','🍔','🍟',
+        '🍕','🌮','🍣','🍩'
+    ];
+
+    let cards = [];
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let moves = 0;
+    let time = 0;
+    let timerInterval = null;
+
+    const board = document.getElementById('game-board');
+    const restartBtn = document.getElementById('restart-btn');
+    const movesDisplay = document.getElementById('moves');
+    const timerDisplay = document.getElementById('timer');
+    const difficultySelect = document.getElementById('difficulty');
+
+    function startGame() {
+        board.innerHTML = '';
+        firstCard = null;
+        secondCard = null;
+        lockBoard = false;
+        moves = 0;
+        time = 0;
+
+        movesDisplay.textContent = moves;
+        timerDisplay.textContent = time;
+
+        clearInterval(timerInterval);
+        timerInterval = setInterval(() => {
+            time++;
+            timerDisplay.textContent = time;
+        }, 1000);
+
+        const gridSize = parseInt(difficultySelect.value);
+        const totalCards = gridSize * gridSize;
+        const pairsNeeded = totalCards / 2;
+
+        board.style.gridTemplateColumns = `repeat(${gridSize}, 100px)`;
+
+        const selectedSymbols = allSymbols.slice(0, pairsNeeded);
+        cards = [...selectedSymbols, ...selectedSymbols]
+            .sort(() => Math.random() - 0.5);
+
+        cards.forEach(symbol => {
+            const card = document.createElement('div');
+            card.classList.add('memory-card');
+            card.dataset.symbol = symbol;
+            card.textContent = '?';
+
+            card.addEventListener('click', () => flipCard(card));
+            board.appendChild(card);
+        });
+    }
+
+    function flipCard(card) {
+        if (lockBoard || card.classList.contains('flipped')) return;
+
+        card.classList.add('flipped');
+        card.textContent = card.dataset.symbol;
+
+        if (!firstCard) {
+            firstCard = card;
+        } else {
+            secondCard = card;
+            moves++;
+            movesDisplay.textContent = moves;
+            checkMatch();
+        }
+    }
+
+    function checkMatch() {
+        lockBoard = true;
+
+        if (firstCard.dataset.symbol === secondCard.dataset.symbol) {
+            resetTurn();
+            checkWin();
+        } else {
+            setTimeout(() => {
+                firstCard.classList.remove('flipped');
+                secondCard.classList.remove('flipped');
+                firstCard.textContent = '?';
+                secondCard.textContent = '?';
+                resetTurn();
+            }, 1000);
+        }
+    }
+
+    function resetTurn() {
+        firstCard = null;
+        secondCard = null;
+        lockBoard = false;
+    }
+
+    function checkWin() {
+        const flippedCards = document.querySelectorAll('.memory-card.flipped');
+        if (flippedCards.length === cards.length) {
+            clearInterval(timerInterval);
+            setTimeout(() => {
+                alert(`You win! 🎉\nTime: ${time}s\nMoves: ${moves}`);
+            }, 300);
+        }
+    }
+
+    restartBtn.addEventListener('click', startGame);
+    difficultySelect.addEventListener('change', startGame);
+
+    startGame();
+</script>
+</body>
+</html>

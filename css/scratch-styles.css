@@ -1,0 +1,257 @@
+/* ============================
+   Global reset and base styles
+   ============================ */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(to bottom, #f2f2f2, #e3e7ec);
+    color: #222222;
+    line-height: 1.6;
+}
+
+/* Limit content width for readability */
+.page-wrapper {
+    max-width: 1100px;
+    margin: 0 auto 40px;
+    padding: 0 16px 40px;
+}
+
+/* ============================
+   Header / Navbar
+   ============================ */
+#top-nav {
+    background-color: #b75a2a;      /* similar rust/orange theme */
+    color: #ffffff;
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+#top-nav-title {
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+#top-nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 18px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#top-nav-links a:hover {
+    text-decoration: underline;
+}
+
+/* ============================
+   Section layout cards
+   ============================ */
+.section-box {
+    background-color: #ffffff;
+    border-radius: 8px;
+    padding: 22px 26px;
+    margin-top: 26px;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
+    border-left: 6px solid #d7d7d7;
+}
+
+#intro-section {
+    border-left-color: #b75a2a;
+}
+
+#gear-section {
+    border-left-color: #444444;
+}
+
+#checks-section {
+    border-left-color: #888888;
+}
+
+#video-section {
+    border-left-color: #1d6fb8;
+}
+
+#tableau-section {
+    border-left-color: #3d8b3d;
+}
+
+/* ============================
+   Typography
+   ============================ */
+h1 {
+    font-family: "Saira Extra Condensed", "Impact", sans-serif;
+    font-size: 2.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    color: #333333;
+}
+
+h1 span.accent {
+    color: #b75a2a;
+}
+
+h2 {
+    font-family: "Saira Extra Condensed", "Impact", sans-serif;
+    font-size: 2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    color: #333333;
+}
+
+p {
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+    color: #444444;
+}
+
+/* Intro meta line */
+.intro-tagline {
+    font-size: 0.9rem;
+    color: #777777;
+    margin-bottom: 14px;
+}
+
+/* ============================
+   Image styling
+   ============================ */
+.hero-media {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 12px;
+    align-items: center;
+}
+
+.hero-media img {
+    width: 450x;
+    max-width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+.hero-note {
+    flex: 1;
+    min-width: 200px;
+    font-size: 0.9rem;
+    color: #555555;
+}
+
+/* ============================
+   Lists (nested requirement)
+   ============================ */
+ol {
+    margin-left: 22px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+}
+
+ul {
+    margin-left: 20px;
+    margin-top: 4px;
+    margin-bottom: 6px;
+}
+
+li {
+    margin-bottom: 4px;
+}
+
+/* ============================
+   Links
+   ============================ */
+a {
+    color: #b75a2a;
+}
+
+a:hover {
+    color: #8c4019;
+}
+
+/* ============================
+   Video
+   ============================ */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 */
+    height: 0;
+    margin-top: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ============================
+   Tableau container
+   ============================ */
+.tableau-container {
+    width: 100%;
+    min-height: 420px;
+    margin-top: 12px;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.18);
+}
+
+/* ============================
+   Footer / back to top
+   ============================ */
+.back-to-top-wrapper {
+    text-align: center;
+    margin-top: 30px;
+}
+
+.back-to-top-wrapper a {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* ============================
+   Responsive tweaks
+   ============================ */
+@media (max-width: 700px) {
+    #top-nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    #top-nav-links {
+        margin-top: 8px;
+    }
+
+    #top-nav-links a {
+        margin-left: 0;
+        margin-right: 12px;
+        display: inline-block;
+        margin-bottom: 4px;
+    }
+}
+
+html {
+    scroll-padding-top: 80px;
+}
